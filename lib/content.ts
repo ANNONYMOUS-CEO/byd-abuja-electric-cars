@@ -24,3 +24,12 @@ export const CHARGING_FAQ: [string, string][] = [
 ];
 
 export const SERVICES_LIST = ["Scheduled maintenance", "Electric-system and battery checks", "Repairs and diagnostics", "Genuine parts", "Warranty claims", "Car wash and detailing", "Roadside assistance", "Charging"];
+
+export const MYTHS: [string, string][] = [
+  ["Electric cars are too expensive.", "The price tag is only part of it. You save on fuel and servicing every month, payment plans spread the cost, and your current car can go towards the deposit."],
+  ["There's nowhere to charge in Abuja.", "Most charging happens at home overnight. Our branch has a fast charger, and plug-in hybrids switch to petrol whenever you need."],
+  ["Power cuts will leave me stranded.", "Charge when supply is on, top up at the branch, add a solar or inverter bundle, or choose a plug-in hybrid with petrol back-up."],
+  ["The battery will die in a few years.", "BYD's LFP Blade Battery is built for safety and a long life. Ask us about the battery warranty on your model."],
+  ["Nobody can repair them here.", "Our workshop and technicians are trained for electric and hybrid cars, with genuine parts and care packages."],
+  ["They're slow and boring.", "Electric motors give full power instantly. Many BYD models reach 100 km/h faster than petrol sports cars."],
+];

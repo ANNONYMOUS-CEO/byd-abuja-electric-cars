@@ -2,12 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CarIntent from "@/components/CarIntent";
 import Panorama from "@/components/Panorama";
-import Spin360 from "@/components/Spin360";
+import Gallery from "@/components/Gallery";
 import Icon from "@/components/Icon";
 import { getJSON } from "@/lib/server";
 import { naira } from "@/lib/format";
 
-type V = { id: string; model: string; trim: string; powertrain: string; bodyType: string; price: number | null; colorHex: string; color: string;
+type V = { images: string[]; videos: string[]; status: string; id: string; model: string; trim: string; powertrain: string; bodyType: string; price: number | null; colorHex: string; color: string;
   rangeKm: number; seats: number; powerHp: number; description: string; spin: string[]; panorama: string; year: number };
 
 export default async function Car({ params }: { params: { id: string } }) {
@@ -20,7 +20,7 @@ export default async function Car({ params }: { params: { id: string } }) {
         <Link href="/showroom" className="small muted row"><Icon name="back" size={16} /> Back to showroom</Link>
         <div className="grid g2" style={{ marginTop: 16, alignItems: "start" }}>
           <div>
-            <Spin360 frames={c.spin} body={c.bodyType} color={c.colorHex} model={c.model} />
+            <Gallery car={c} />
             {c.panorama && <div style={{ marginTop: 14 }}><Panorama src={c.panorama} /></div>}
           </div>
           <div>

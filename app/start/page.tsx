@@ -22,7 +22,7 @@ export default function Start() {
       <div className="wrap" style={{ maxWidth: 760, paddingTop: 22, paddingBottom: 50 }}>
         <div className="row between">
           <Link href="/" className="brand"><span className="brand-mark"><Icon name="bolt" size={17} stroke={2.4} /></span>{COMPANY.name}</Link>
-          <Link href="/" className="btn sm" style={{ background: "transparent", borderColor: "#2f3e48" }} aria-label="Back to website"><Icon name="x" size={16} /> Close</Link>
+          <Link href="/" className="btn sm" style={{ background: "transparent", borderColor: "#2f3e48" }} aria-label="Back to home"><Icon name="home" size={16} /> Home</Link>
         </div>
         <h1 style={{ fontSize: "clamp(30px, 5vw, 44px)", marginTop: 40 }}>What would you like to do?</h1>
         <p style={{ color: "#a9b8c1", marginTop: 8 }}>Pick one. No account needed.</p>

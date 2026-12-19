@@ -30,7 +30,7 @@ export default function SiteHeader() {
           <Link href="/help" style={{ color: "#ff9b9b" }}>Help on the road</Link>
         </nav>
         <div className="row">
-          <Link href="/start" className="btn sm"><Icon name="sparkle" size={16} /><span className="hide-sm">Quick start</span></Link>
+          <Link href="/start" className="btn sm qs-glow"><Icon name="sparkle" size={16} /><span className="hide-sm">Quick start</span></Link>
           <button className="site-burger" aria-label="Menu" onClick={() => setOpen(!open)}>Menu</button>
         </div>
       </div>

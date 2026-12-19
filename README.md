@@ -12,3 +12,6 @@ npm run dev
 ```
 
 Deploy on Vercel. Set `NEXT_PUBLIC_API_URL` and the `NEXT_PUBLIC_COMPANY_*` branding values.
+
+## Switch to electric (website)
+The home page is built to convince drivers to switch: animated road hero with on/off sound, Should I switch? quiz, myths vs facts, savings calculator, payment estimator, swipeable showroom, photo and video gallery, a glowing Quick start everywhere and a Home button on every page. See PROJECT-NOTES.md.

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import CarArt from "@/components/CarArt";
 import Icon from "@/components/Icon";
+import MediaManager from "@/components/MediaManager";
 import { errMsg } from "@/lib/api";
 import { naira } from "@/lib/format";
 import { useOps } from "@/lib/useOps";
@@ -13,6 +14,7 @@ export default function Inventory() {
   const [list, setList] = useState<any[] | null>(null);
   const [f, setF] = useState<any>(null);
   const [err, setErr] = useState("");
+  const [media, setMedia] = useState<any>(null);
   const load = () => ops.get("/vehicles").then((r) => setList(r.data));
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const save = async () => {
@@ -31,15 +33,17 @@ export default function Inventory() {
         <div className="grid g3">
           {list.map((v) => (
             <div key={v.id} className="card" style={{ padding: 0, overflow: "hidden" }}>
-              <div style={{ background: "linear-gradient(180deg,#f2f5f6,#e2e8eb)", padding: "12px 6px 4px" }}><CarArt body={v.bodyType} color={v.colorHex} label={v.model} /></div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {v.images?.[0] ? <img src={v.images[0]} alt={v.model} className="car-photo" /> : <div style={{ background: "linear-gradient(180deg,#f2f5f6,#e2e8eb)", padding: "12px 6px 4px" }}><CarArt body={v.bodyType} color={v.colorHex} label={v.model} /></div>}
               <div style={{ padding: 14 }}>
                 <div className="row between"><b>{v.model}</b><span className={`chip ${v.status === "available" ? "green" : v.status === "reserved" ? "amber" : ""}`}>{v.status}</span></div>
                 <div className="small muted">{v.trim} · {v.powertrain} · {naira(v.price)}</div>
-                <div className="small muted">{v.spin?.length ? `${v.spin.length} 360° photos` : "No 360° photos yet"}{v.panorama ? " · interior tour" : ""}</div>
+                <div className="small muted">{v.images?.length || 0} photos · {v.videos?.length || 0} videos · {v.spin?.length ? `360° (${v.spin.length})` : "no 360°"}{v.panorama ? " · interior tour" : ""}</div>
                 <div className="row wrap-row" style={{ marginTop: 10, gap: 6 }}>
                   <select className="input" style={{ marginTop: 0, padding: "6px 8px", width: "auto" }} value={v.status} onChange={(e) => patch(v.id, { status: e.target.value })}>
                     <option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option>
                   </select>
+                  <button className="btn sm" onClick={() => setMedia(v)}><Icon name="plus" size={14} /> Photos and videos</button>
                   <button className="btn sm ghost" onClick={() => patch(v.id, { published: !v.published })}>{v.published ? "Hide from website" : "Publish"}</button>
                 </div>
               </div>
@@ -47,6 +51,7 @@ export default function Inventory() {
           ))}
         </div>
       )}
+      {media && <MediaManager car={media} onClose={() => setMedia(null)} onChange={() => load()} />}
       {f && (
         <div className="sheet" onClick={() => setF(null)}>
           <div onClick={(e) => e.stopPropagation()}>
@@ -60,7 +65,7 @@ export default function Inventory() {
               <label className="f">Colour<input type="color" value={f.colorHex} onChange={(e) => setF({ ...f, colorHex: e.target.value })} style={{ height: 44 }} /></label>
             </div>
             <label className="f">Description<textarea rows={2} value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} /></label>
-            <p className="small muted">360° photos and the interior tour are uploaded to Cloudinary and linked here (next step after the demo).</p>
+            <p className="small muted">After adding the car, use &quot;Photos and videos&quot; to upload real photos, a 360° set, an interior photo and videos.</p>
             {err && <p className="err">{err}</p>}
             <div className="row" style={{ marginTop: 12 }}><button className="btn" onClick={save} disabled={!f.model}>Add car</button><button className="btn ghost" onClick={() => setF(null)}>Cancel</button></div>
           </div>

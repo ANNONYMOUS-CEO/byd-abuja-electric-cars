@@ -89,6 +89,8 @@ export default function ServiceFlow({ models, ownerFirst }: { models: string[]; 
     <div className="flow">
       <h1>{titles[step]}</h1>
       <div className="steps">{titles.map((_, i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
+      <div key={step} className="slide-in" onTouchStart={(e) => { (e.currentTarget as any)._x = e.touches[0].clientX; }}
+        onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - ((e.currentTarget as any)._x ?? 0); if (dx > 80 && step > 0) { setState({}); setStep(step - 1); } }}>
 
       {step === 0 && (
         <>
@@ -173,6 +175,7 @@ export default function ServiceFlow({ models, ownerFirst }: { models: string[]; 
         </>
       )}
 
+      </div>
       {state.err && <p className="err">{state.err}</p>}
       {step > 0 && (
         <div className="flow-nav">
