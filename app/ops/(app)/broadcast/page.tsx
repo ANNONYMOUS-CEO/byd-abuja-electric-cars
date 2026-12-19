@@ -15,7 +15,7 @@ export default function Broadcast() {
   const ops = useOps();
   const [segs, setSegs] = useState<any>(null);
   const [hist, setHist] = useState<any[]>([]);
-  const [f, setF] = useState({ segment: "mine", model: "", subject: "", body: "", email: true, push: true });
+  const [f, setF] = useState({ segment: "mine", model: "", subject: "", body: "", email: true, push: true, text: false });
   const [res, setRes] = useState<{ ok?: string; err?: string; busy?: boolean }>({});
   const load = () => { ops.get("/broadcasts/segments").then((r) => setSegs(r.data)); ops.get("/broadcasts").then((r) => setHist(r.data)); };
   useEffect(() => { load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -23,16 +23,16 @@ export default function Broadcast() {
     if (!f.subject.trim() || !f.body.trim()) return setRes({ err: "Add a subject and a message." });
     setRes({ busy: true });
     try {
-      const channels = ["inapp", ...(f.email ? ["email"] : []), ...(f.push ? ["push"] : [])];
+      const channels = ["inapp", ...(f.email ? ["email"] : []), ...(f.push ? ["push"] : []), ...(f.text ? ["text"] : [])];
       const r = await ops.post("/broadcasts", { segment: f.segment, model: f.model, subject: f.subject, body: f.body, channels });
-      setRes({ ok: `Sent to ${r.data.recipients} customers (${r.data.emailsQueued} emails via Resend, in-app to all).` });
+      setRes({ ok: `Sent to ${r.data.recipients} customers (${r.data.emailsQueued ?? 0} emails${f.text ? `, ${r.data.textsSent ?? 0} texts by SMS/WhatsApp` : ""}, in-app to all).` });
       setF({ ...f, subject: "", body: "" }); load();
     } catch (e) { setRes({ err: errMsg(e) }); }
   };
   const count = segs?.segments.find((s: any) => s.key === f.segment)?.count ?? 0;
   return (
     <>
-      <div className="ops-top"><div><h1>Broadcast</h1><p className="muted small">Email (Resend), app notification and push to your customers. Unsubscribes are handled automatically.</p></div></div>
+      <div className="ops-top"><div><h1>Broadcast</h1><p className="muted small">Email, SMS, WhatsApp, app notification and push to your customers. Unsubscribes are handled automatically.</p></div></div>
       <div className="grid g2" style={{ alignItems: "start" }}>
         <div className="card">
           <label className="f">Send to
@@ -54,6 +54,7 @@ export default function Broadcast() {
           <p className="small muted" style={{ marginTop: -6, marginBottom: 12 }}>Use {"{{name}}"} for the customer&apos;s first name.</p>
           <div className="row" style={{ marginBottom: 14 }}>
             <label className="row small"><input type="checkbox" checked={f.email} onChange={(e) => setF({ ...f, email: e.target.checked })} /> Email</label>
+            <label className="row small"><input type="checkbox" checked={!!f.text} onChange={(e) => setF({ ...f, text: e.target.checked })} /> SMS and WhatsApp</label>
             <label className="row small"><input type="checkbox" checked={f.push} onChange={(e) => setF({ ...f, push: e.target.checked })} /> Push</label>
             <span className="small muted">In-app always on</span>
           </div>
@@ -67,7 +68,7 @@ export default function Broadcast() {
           {hist.map((h) => (
             <div key={h.id} style={{ padding: "10px 0", borderBottom: "1px solid var(--line)" }}>
               <div className="row between small"><b>{h.subject}</b><span className="muted">{when(h.createdAt)}</span></div>
-              <div className="small muted">{h.senderName} · {h.recipients} customers · {h.emailsQueued} emails</div>
+              <div className="small muted">{h.senderName} · {h.recipients} customers · {h.emailsQueued} emails{h.textsSent ? ` · ${h.textsSent} texts` : ""}</div>
             </div>
           ))}
         </div>

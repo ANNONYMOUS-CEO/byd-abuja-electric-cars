@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { api, errMsg } from "@/lib/api";
 import { naira } from "@/lib/format";
 import Icon from "./Icon";
+import TestNotice from "./TestNotice";
 
 type Svc = { key: string; label: string; price: number; icon: string; desc: string };
 
@@ -165,7 +166,8 @@ export default function ServiceFlow({ models, ownerFirst }: { models: string[]; 
             <div className="small muted">{car.model}{car.plate ? ` · ${car.plate.toUpperCase()}` : ""}{svc?.key !== "repair" ? " · includes VAT" : " · you approve before work starts"}</div>
           </div>
           <label className="f">Full name<input value={me.name} onChange={(e) => setMe({ ...me, name: e.target.value })} autoComplete="name" /></label>
-          <label className="f">Phone (for SMS updates)<input value={me.phone} onChange={(e) => setMe({ ...me, phone: e.target.value })} inputMode="tel" autoComplete="tel" placeholder="0803 000 0000" /></label>
+          <TestNotice />
+          <label className="f">Phone (for SMS and WhatsApp updates)<input value={me.phone} onChange={(e) => setMe({ ...me, phone: e.target.value })} inputMode="tel" autoComplete="tel" placeholder="0803 000 0000" /></label>
           <label className="f">Email (optional)<input value={me.email} onChange={(e) => setMe({ ...me, email: e.target.value })} type="email" autoComplete="email" /></label>
           <label className="f">{mode === "come_to_me" ? "Pick-up address or landmark" : "Anything we should know? (optional)"}<textarea rows={2} value={me.notes} onChange={(e) => setMe({ ...me, notes: e.target.value })} /></label>
           <label className="row small" style={{ alignItems: "flex-start", marginBottom: 6 }}>

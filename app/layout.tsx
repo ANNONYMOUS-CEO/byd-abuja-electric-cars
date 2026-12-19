@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { COMPANY } from "@/lib/company";
 import HomeFab from "@/components/HomeFab";
+import TestNotice from "@/components/TestNotice";
 
 export const metadata: Metadata = {
   title: `${COMPANY.name} | Electric and plug-in hybrid cars in Abuja`,
@@ -13,7 +14,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}<HomeFab /></body>
+      <body><TestNotice variant="banner" />{children}<HomeFab /></body>
     </html>
   );
 }

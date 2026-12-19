@@ -330,3 +330,13 @@ table.t tr:hover td { background: #fafbfc; }
   .qs-glow::before, .qs-glow::after, .quick-start.qs-glow, .btn.qs-glow { animation: none; }
   .slide-in { animation: none; }
 }
+
+/* Test-version notice (hidden in production) */
+.test-banner { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 12px; padding: 9px 16px; background: #fff4d6; color: #4a3500; font-size: 14px; border-bottom: 1px solid #f0d98a; }
+.test-banner > span { flex: 1; }
+.test-banner code, .test-inline code { white-space: nowrap; background: #fff; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
+.test-banner button { border: 0; background: none; cursor: pointer; color: inherit; padding: 4px; }
+.test-banner .btn { background: #25d366; color: #fff; white-space: nowrap; }
+.test-inline { background: #fff4d6; border: 1px solid #f0d98a; color: #4a3500; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin: 10px 0; }
+.test-inline a { display: inline-block; margin-left: 6px; font-weight: 700; color: #128c4a; }
+@media (max-width: 640px) { .test-banner { flex-wrap: wrap; font-size: 13px; } }

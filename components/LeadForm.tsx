@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { api, errMsg } from "@/lib/api";
+import TestNotice from "./TestNotice";
 
 export default function LeadForm({ type = "contact", model = "", vehicleId = "", cta = "Send", showDate = false, dark = false }:
   { type?: string; model?: string; vehicleId?: string; cta?: string; showDate?: boolean; dark?: boolean }) {
@@ -28,6 +29,7 @@ export default function LeadForm({ type = "contact", model = "", vehicleId = "",
         {showDate && <label className="f" style={style}>Preferred date<input type="date" value={f.preferredDate} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setF({ ...f, preferredDate: e.target.value })} /></label>}
       </div>
       <label className="f" style={style}>Message (optional)<textarea rows={3} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} /></label>
+      <TestNotice />
       <button className="btn" disabled={state.busy}>{state.busy ? "Sending..." : cta}</button>
       {state.ok && <p className="ok">{state.ok}</p>}
       {state.err && <p className="err">{state.err}</p>}

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, errMsg } from "@/lib/api";
 import { setOwnerToken } from "@/store/auth";
+import TestNotice from "./TestNotice";
 
 // Quick check: a 4-digit code by SMS/WhatsApp. After this, the phone is remembered for 90 days.
 export default function OwnerVerify({ ownerId, onDone, onClose }: { ownerId: string; onDone: (token: string) => void; onClose: () => void }) {
@@ -52,7 +53,8 @@ export default function OwnerVerify({ ownerId, onDone, onClose }: { ownerId: str
       <div onClick={(e) => e.stopPropagation()}>
         <h3 style={{ fontSize: 20 }}>Confirm it&apos;s you</h3>
         <p className="muted small" style={{ margin: "6px 0 18px" }}>
-          {sent ? <>We sent a 4-digit code to <b>{sent.sentTo}</b>. This phone will be remembered next time.</> : "Sending your code..."}
+          {sent ? <>We sent a 4-digit code to <b>{sent.sentTo}</b> by SMS and WhatsApp. This phone will be remembered next time.</> : "Sending your code..."}
+          <TestNotice />
         </p>
         <div className="codebox">
           {digits.map((d, i) => (

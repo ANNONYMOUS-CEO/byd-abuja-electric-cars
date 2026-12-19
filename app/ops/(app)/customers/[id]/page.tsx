@@ -18,6 +18,8 @@ export default function CustomerDetail({ params, searchParams }: { params: { id:
   const [msg, setMsg] = useState<{ ok?: string; err?: string }>({});
   const [plan, setPlan] = useState("");
   const [svc, setSvc] = useState("maintenance");
+  const [text, setText] = useState("");
+  const [alsoEmail, setAlsoEmail] = useState(false);
   const mgr = user && ["md", "manager"].includes(user.role);
 
   const load = () => ops.get(`/customers/${params.id}`).then((r) => setC(r.data)).catch((e) => setMsg({ err: errMsg(e) }));
@@ -104,6 +106,19 @@ export default function CustomerDetail({ params, searchParams }: { params: { id:
               </select>
               <button className="btn" onClick={() => act(() => ops.post("/bookings", { customerId: c.id, service: svc, mode: "now" }), "Booked. The service desk has been alerted.")}>Book now</button>
             </div>
+          </div>
+
+          <div className="card">
+            <b>Send a message</b>
+            <p className="small muted" style={{ margin: "4px 0 8px" }}>Goes to {c.phone} by SMS and WhatsApp, and to their owner page.</p>
+            <textarea className="input" rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={`Hello ${firstName(c.name)}, your car is ready for collection.`} />
+            <div className="row between" style={{ marginTop: 8 }}>
+              {c.email ? <label className="row small"><input type="checkbox" checked={alsoEmail} onChange={(e) => setAlsoEmail(e.target.checked)} /> Also email</label> : <span />}
+              <button className="btn" disabled={text.trim().length < 2} onClick={() => act(async () => { const r = await ops.post(`/customers/${c.id}/message`, { body: text, email: alsoEmail }); setText(""); return r; }, "Message sent.")}>Send</button>
+            </div>
+            {(c.messages || []).slice(-3).reverse().map((m: any, i: number) => (
+              <div key={i} className="small" style={{ borderTop: "1px solid var(--line)", paddingTop: 6, marginTop: 6 }}><span className="muted">{when(m.at)} · {m.byName}{m.texted ? "" : " · not delivered by text"}</span><br />{m.body}</div>
+            ))}
           </div>
 
           <div className="card">

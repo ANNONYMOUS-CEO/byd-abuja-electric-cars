@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { errMsg } from "@/lib/api";
 import { useOps } from "@/lib/useOps";
+import TestNotice from "@/components/TestNotice";
 
 const MODELS = ["BYD Seal", "BYD Sealion 7", "BYD Atto 3", "BYD Dolphin", "BYD Song Plus DM-i", "BYD Leopard 5", "BYD Ti7 DM-p", "BYD Seagull", "BYD Shark 6", "Other"];
 
@@ -29,6 +30,7 @@ export default function NewCustomer() {
     <>
       <div className="ops-top"><h1>Register a customer</h1></div>
       <form className="card" style={{ maxWidth: 640 }} onSubmit={submit} noValidate>
+        <TestNotice />
         <p className="muted small" style={{ marginBottom: 14 }}>The customer is added to your list and gets an Owner ID and QR straight away.</p>
         <div className="grid g2" style={{ gap: 0, columnGap: 14 }}>
           <label className="f">Full name<input value={f.name} onChange={up("name")} autoComplete="off" /></label>
