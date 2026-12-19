@@ -22,13 +22,15 @@ export default function SiteHeader() {
         <Link href="/"><Brand /></Link>
         <nav className={`site-nav ${open ? "open" : ""}`} onClick={() => setOpen(false)}>
           <Link href="/showroom">Showroom</Link>
-          <Link href="/book-service">Book a service</Link>
+          <Link href="/book-service">Service</Link>
           <Link href="/packages">Packages</Link>
-          <Link href="/trade-in">Trade-in</Link>
+          <Link href="/charging">Charging</Link>
+          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
+          <Link href="/help" style={{ color: "#ff9b9b" }}>Help on the road</Link>
         </nav>
         <div className="row">
-          <Link href="/help" className="btn sm danger"><Icon name="sos" size={16} /><span>Help<span className="hide-sm"> on the road</span></span></Link>
+          <Link href="/start" className="btn sm"><Icon name="sparkle" size={16} /><span className="hide-sm">Quick start</span></Link>
           <button className="site-burger" aria-label="Menu" onClick={() => setOpen(!open)}>Menu</button>
         </div>
       </div>

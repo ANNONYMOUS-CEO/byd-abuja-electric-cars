@@ -249,3 +249,13 @@ table.t tr:hover td { background: #fafbfc; }
   .hero h1 { font-size: 32px; }
   .intent { padding: 12px 14px; }
 }
+.quick-start { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 14px; border-radius: 14px; background: rgba(79,227,184,.08); border: 1px solid rgba(79,227,184,.35); color: #fff; max-width: 520px; transition: background .15s; }
+.quick-start:hover { background: rgba(79,227,184,.15); }
+.quick-start .ic { width: 38px; height: 38px; border-radius: 11px; background: #4fe3b8; color: #0a1016; display: grid; place-items: center; flex-shrink: 0; }
+.quick-start b { display: block; }
+.quick-start small { color: #a9b8c1; font-size: 13px; }
+.quick-start > svg:last-child { margin-left: auto; color: #4fe3b8; }
+.hero { position: relative; }
+.skyline { position: absolute; left: 0; right: 0; bottom: 6px; height: 70px; width: 100%; fill: rgba(255,255,255,.05); pointer-events: none; }
+.flag-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, #008751 33.3%, #fff 33.3% 66.6%, #008751 66.6%); }
+.start-shell { min-height: 100vh; background: radial-gradient(900px 500px at 70% -10%, #17313b, #0a1016 60%); color: #fff; }

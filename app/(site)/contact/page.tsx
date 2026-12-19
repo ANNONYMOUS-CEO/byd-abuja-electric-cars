@@ -3,7 +3,8 @@ import { COMPANY } from "@/lib/company";
 
 const TITLES: Record<string, string> = {
   test_drive: "Book a test drive", video_walkaround: "Book a live video walkaround", trade_in: "Get a trade-in offer",
-  package: "Get an after-sales package", quote: "Request a quote", contact: "Talk to us",
+  package: "Get an after-sales package", quote: "Get a price", contact: "Talk to us",
+  partnership: "Partnership enquiry", fleet: "Fleet and corporate sales",
 };
 
 export const metadata = { title: "Contact" };
